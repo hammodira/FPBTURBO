@@ -1,0 +1,112 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>FPB TURBO GHARDAIA</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+    <script src="translations.js"></script>
+    <script>
+      if ('serviceWorker' in navigator) navigator.serviceWorker.register('./service-worker.js');
+    </script>
+</head>
+<body>
+    <!-- نافذة تسجيل الدخول -->
+    <div id="loginScreen" class="overlay active">
+        <div class="login-box">
+            <h2 id="loginTitle">🔐 تسجيل الدخول</h2>
+            <input type="password" id="loginPass" placeholder="كلمة المرور">
+            <button onclick="checkLogin()">دخول</button>
+            <p id="loginError" class="error"></p>
+        </div>
+    </div>
+
+    <!-- رأس التطبيق -->
+    <header>
+        <img src="icon.png" class="logo" alt="FPB TURBO">
+        <h1 id="appTitle">FPB TURBO GHARDAIA</h1>
+        <div class="datetime" id="datetime"></div>
+    </header>
+
+    <!-- أزرار التنقل -->
+    <nav>
+        <button onclick="showPage('home')">🏠 <span data-key="home">الرئيسية</span></button>
+        <button onclick="showPage('catalog')">📚 <span data-key="catalog">الكاتالوج</span></button>
+        <button onclick="showPage('sales')">🛒 <span data-key="sales">المبيعات</span></button>
+        <button onclick="showPage('suppliers')">🚚 <span data-key="suppliers">الموردين</span></button>
+        <button onclick="showPage('settings')">⚙️ <span data-key="settings">الإعدادات</span></button>
+    </nav>
+
+    <!-- الصفحة الرئيسية -->
+    <section id="home" class="page active">
+        <h2 data-key="welcome">مرحبًا بك في تطبيق FPB TURBO</h2>
+        <img src="assets/mechanic_turbo.png" class="hero-img" alt="ميكانيكي توربو">
+    </section>
+
+    <!-- إدارة الكاتالوج -->
+    <section id="catalog" class="page">
+        <h2>📚 إدارة الكاتالوج</h2>
+        <input type="text" id="searchCatalog" placeholder="بحث...">
+        <div id="catalogList"></div>
+        <button onclick="openCatalogModal()">➕ إضافة قطعة</button>
+    </section>
+
+    <!-- واجهة المبيعات -->
+    <section id="sales" class="page">
+        <h2>🛒 المبيعات</h2>
+        <input type="text" id="searchSales" placeholder="بحث عن منتج...">
+        <div id="salesList"></div>
+        <button onclick="openCustomerModal()">➕ إضافة عملية بيع</button>
+    </section>
+
+    <!-- إدارة الموردين -->
+    <section id="suppliers" class="page">
+        <h2>🚚 الموردين</h2>
+        <input type="text" id="searchSuppliers" placeholder="بحث عن مورد...">
+        <div id="suppliersList"></div>
+        <button onclick="openSupplierModal()">➕ إضافة مورد</button>
+    </section>
+
+    <!-- صفحة الإعدادات -->
+    <section id="settings" class="page">
+        <h2>⚙️ إعدادات التطبيق</h2>
+        <label>🌍 اللغة:
+            <select id="langSelect" onchange="changeLanguage(this.value)">
+                <option value="ar">العربية</option>
+                <option value="en">English</option>
+                <option value="fr">Français</option>
+            </select>
+        </label>
+        <label>💱 العملة:
+            <select id="currencySelect" onchange="changeCurrency(this.value)">
+                <option value="DZD">د.ج</option>
+                <option value="USD">$</option>
+                <option value="EUR">€</option>
+            </select>
+        </label>
+        <label>💾 التخزين:
+            <select id="storageSelect" onchange="changeStorage(this.value)">
+                <option value="local">ذاكرة الهاتف</option>
+                <option value="sd">بطاقة SD (محاكاة)</option>
+            </select>
+        </label>
+        <label>🔑 تغيير كلمة المرور:
+            <input type="password" id="newPass" placeholder="كلمة مرور جديدة">
+            <button onclick="changePassword()">حفظ</button>
+        </label>
+    </section>
+
+    <!-- نوافذ منبثقة -->
+    <div id="modal" class="overlay">
+        <div class="modal-box">
+            <h3 id="modalTitle">إضافة</h3>
+            <div id="modalContent"></div>
+            <button onclick="closeModal()">❌ إغلاق</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+

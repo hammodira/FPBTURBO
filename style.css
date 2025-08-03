@@ -1,0 +1,135 @@
+﻿/* إعدادات أساسية */
+body {
+    font-family: 'Arial', sans-serif;
+    background: #f0f2f5;
+    margin: 0;
+    padding: 0;
+    direction: rtl;
+    color: #333;
+}
+
+h1, h2, h3 {
+    margin: 10px 0;
+    text-align: center;
+}
+
+/* رأس التطبيق */
+header {
+    background: #007bff;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    position: relative;
+}
+
+.logo {
+    width: 70px;
+    display: block;
+    margin: auto;
+}
+
+.datetime {
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+/* شريط التنقل */
+nav {
+    display: flex;
+    justify-content: space-around;
+    background: #222;
+    padding: 8px;
+}
+
+nav button {
+    flex: 1;
+    margin: 2px;
+    background: #007bff;
+    border: none;
+    padding: 10px;
+    color: white;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+nav button:hover {
+    background: #0056b3;
+}
+
+/* الصفحات */
+.page {
+    display: none;
+    padding: 20px;
+}
+.page.active {
+    display: block;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+/* صور */
+.hero-img {
+    width: 100%;
+    max-width: 350px;
+    display: block;
+    margin: 10px auto;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+/* حقول الإدخال */
+input, select, button {
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+/* الأزرار */
+button {
+    background: #007bff;
+    color: white;
+    cursor: pointer;
+}
+button:hover {
+    background: #0056b3;
+}
+
+/* نوافذ منبثقة */
+.overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+.overlay.active {
+    display: flex;
+}
+.modal-box, .login-box {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+/* رسائل الخطأ */
+.error {
+    color: red;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* تأثيرات */
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
